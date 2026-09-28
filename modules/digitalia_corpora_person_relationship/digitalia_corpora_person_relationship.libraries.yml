@@ -1,0 +1,4 @@
+digitalia_corpora_person_relationship:
+  css:
+    component:
+      css/digitalia-corpora-person-relationship-widget.css: {}

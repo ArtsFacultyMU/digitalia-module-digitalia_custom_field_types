@@ -1,0 +1,15 @@
+
+# Default value.
+field.value.digitalia_corpora_person_relationship:
+  type: mapping
+  label: Default value
+  mapping:
+    relationship_type:
+      type: string
+      label: Relationship type
+    relationship:
+      type: string
+      label: Relationship
+    relationship_validity:
+      type: string
+      label: Relationship validity

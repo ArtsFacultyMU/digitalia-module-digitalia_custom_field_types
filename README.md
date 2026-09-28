@@ -6,6 +6,14 @@ Each subfield is stored in a submodule and can be enabled individually.
 
 Componants that are shared amongst subfields are contained in this parent module. Add the parent to dependencies if used in the submodule.
 
+
+## Creating new field
+
+First, create the submodule with `drush generate module`. In the interactive prompt, set the package to `digitalia_custom_field_types`. The script does not always place the new module in the correct directory (digitalia_custom_field_types/modules), if neccessary, move it there.
+
+Then, navigate into the submodule root directory, and run `drush generate field` from there. When prompted for the module machine name, simply confirm the default value, which should match the machine name of the submodule you just created.
+
+
 ## Editor
 
 Adds a simple editor to a text subfield.

@@ -1,0 +1,8 @@
+name: 'digitalia_corpora_person_relationship'
+type: module
+description: 'Specifies relationship between sender and recipient of a document'
+package: digitalia_custom_field_types
+core_version_requirement: ^10 || ^11
+version: 1.0
+dependencies:
+  - digitalia_custom_field_types
