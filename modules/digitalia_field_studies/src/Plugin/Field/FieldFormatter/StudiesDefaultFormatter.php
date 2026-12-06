@@ -26,75 +26,48 @@ final class StudiesDefaultFormatter extends FormatterBase {
     $element = [];
 
     foreach ($items as $delta => $item) {
+      $parts = [];
 
       if ($item->institution) {
-        $element[$delta]['institution'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Institution'),
-          '#markup' => $item->institution,
-        ];
+        $parts['institution'] = $item->institution;
       }
 
-      if ($item->from_day) {
-        $allowed_values = StudiesItem::allowedFromDayValues();
-        $element[$delta]['from_day'] = [
-          '#type' => 'item',
-          '#title' => $this->t('From (day)'),
-          '#markup' => $allowed_values[$item->from_day],
-        ];
-      }
-
-      if ($item->from_month) {
-        $allowed_values = StudiesItem::allowedFromMonthValues();
-        $element[$delta]['from_month'] = [
-          '#type' => 'item',
-          '#title' => $this->t('From (month)'),
-          '#markup' => $allowed_values[$item->from_month],
-        ];
-      }
-
-      if ($item->from_year) {
-        $element[$delta]['from_year'] = [
-          '#type' => 'item',
-          '#title' => $this->t('From (year)'),
-          '#markup' => $item->from_year,
-        ];
-      }
-
-      if ($item->to_day) {
-        $allowed_values = StudiesItem::allowedToDayValues();
-        $element[$delta]['to_day'] = [
-          '#type' => 'item',
-          '#title' => $this->t('To (day)'),
-          '#markup' => $allowed_values[$item->to_day],
-        ];
-      }
-
-      if ($item->to_month) {
-        $allowed_values = StudiesItem::allowedToMonthValues();
-        $element[$delta]['to_month'] = [
-          '#type' => 'item',
-          '#title' => $this->t('To (month)'),
-          '#markup' => $allowed_values[$item->to_month],
-        ];
-      }
-
-      if ($item->to_year) {
-        $element[$delta]['to_year'] = [
-          '#type' => 'item',
-          '#title' => $this->t('To (year)'),
-          '#markup' => $item->to_year,
-        ];
+      if ($item->timespan) {
+        $parts['timespan'] = $item->timespan;
       }
 
       if ($item->specialization) {
-        $element[$delta]['specialization'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Specialization'),
-          '#markup' => $item->specialization,
-        ];
+        $parts['specialization'] = $item->specialization;
       }
 
+      if ($item->academic_degree) {
+        $allowed_values = StudiesItem::allowedAcademicDegreeValues();
+        $parts['academic_degree'] = $allowed_values[$item->academic_degree];
+      }
+
+      if (!$parts) {
+        continue;
+      }
+
+      $element[$delta] = [
+        '#type' => 'container',
+        '#attributes' => [
+          'class' => [
+            'container-inline',
+            'digitalia-field-studies-formatter',
+          ],
+        ],
+      ];
+
+      $is_first = TRUE;
+      foreach ($parts as $key => $value) {
+        $element[$delta][$key] = [
+          '#markup' => $value,
+          '#prefix' => ($is_first ? '' : '<span class="delimiter">, </span>') . '<span class="' . $key . '">',
+          '#suffix' => '</span>',
+        ];
+        $is_first = FALSE;
+      }
     }
 
     return $element;

@@ -1,0 +1,4 @@
+digitalia_field_work_institution:
+  css:
+    component:
+      css/digitalia-field-work-institution-widget.css: {}

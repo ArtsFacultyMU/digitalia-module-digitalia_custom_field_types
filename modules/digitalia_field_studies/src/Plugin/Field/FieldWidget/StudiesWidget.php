@@ -30,68 +30,28 @@ final class StudiesWidget extends WidgetBase {
       '#type' => 'textfield',
       '#title' => $this->t('Institution'),
       '#default_value' => $items[$delta]->institution ?? NULL,
-      '#size' => 50,
+      '#size' => 20,
     ];
 
-
-    $element['from'] = [
-      '#type' => 'fieldset',
-      '#title' => $this->t('FROM'),
-    ];
-
-    $element['from']['from_day'] = [
-      '#type' => 'select',
-      '#title' => $this->t('Day'),
-      '#options' => ['' => $this->t(' - ')] + StudiesItem::allowedFromDayValues(),
-      '#default_value' => $items[$delta]->from_day ?? NULL,
-    ];
-
-    $element['from']['from_month'] = [
-      '#type' => 'select',
-      '#title' => $this->t('Month'),
-      '#options' => ['' => $this->t(' - ')] + StudiesItem::allowedFromMonthValues(),
-      '#default_value' => $items[$delta]->from_month ?? NULL,
-    ];
-
-    $element['from']['from_year'] = [
-      '#type' => 'number',
-      '#title' => $this->t('Year'),
-      '#default_value' => $items[$delta]->from_year ?? NULL,
-      '#size' => 4,
-    ];
-
-    $element['to'] = [
-      '#type' => 'fieldset',
-      '#title' => $this->t('TO'),
-    ];
-
-    $element['to']['to_day'] = [
-      '#type' => 'select',
-      '#title' => $this->t('Day'),
-      '#options' => ['' => $this->t(' - ')] + StudiesItem::allowedToDayValues(),
-      '#default_value' => $items[$delta]->to_day ?? NULL,
-
-    ];
-
-    $element['to']['to_month'] = [
-      '#type' => 'select',
-      '#title' => $this->t('Month'),
-      '#options' => ['' => $this->t(' - ')] + StudiesItem::allowedToMonthValues(),
-      '#default_value' => $items[$delta]->to_month ?? NULL,
-    ];
-
-    $element['to']['to_year'] = [
-      '#type' => 'number',
-      '#title' => $this->t('Year'),
-      '#default_value' => $items[$delta]->to_year ?? NULL,
-      '#size' => 4,
+    $element['timespan'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Timespan'),
+      '#default_value' => $items[$delta]->timespan ?? NULL,
+      '#size' => 20,
     ];
 
     $element['specialization'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Specialization'),
       '#default_value' => $items[$delta]->specialization ?? NULL,
-      '#size' => 50,
+      '#size' => 20,
+    ];
+
+    $element['academic_degree'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Academic degree'),
+      '#options' => ['' => $this->t('- None -')] + StudiesItem::allowedAcademicDegreeValues(),
+      '#default_value' => $items[$delta]->academic_degree ?? NULL,
     ];
 
     $element['#theme_wrappers'] = ['container', 'form_element'];
@@ -122,26 +82,14 @@ final class StudiesWidget extends WidgetBase {
       if ($value['institution'] === '') {
         $values[$delta]['institution'] = NULL;
       }
-      if ($value['from']['from_day'] === '') {
-        $values[$delta]['from']['from_day'] = NULL;
-      }
-      if ($value['from']['from_month'] === '') {
-        $values[$delta]['from']['from_month'] = NULL;
-      }
-      if ($value['from']['from_year'] === '') {
-        $values[$delta]['from']['from_year'] = NULL;
-      }
-      if ($value['to']['to_day'] === '') {
-        $values[$delta]['to']['to_day'] = NULL;
-      }
-      if ($value['to']['to_month'] === '') {
-        $values[$delta]['to']['to_month'] = NULL;
-      }
-      if ($value['to']['to_year'] === '') {
-        $values[$delta]['to']['to_year'] = NULL;
+      if ($value['timespan'] === '') {
+        $values[$delta]['timespan'] = NULL;
       }
       if ($value['specialization'] === '') {
         $values[$delta]['specialization'] = NULL;
+      }
+      if ($value['academic_degree'] === '') {
+        $values[$delta]['academic_degree'] = NULL;
       }
     }
     return $values;

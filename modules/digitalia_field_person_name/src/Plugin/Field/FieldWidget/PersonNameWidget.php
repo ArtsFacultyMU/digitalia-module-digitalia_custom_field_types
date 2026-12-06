@@ -39,6 +39,12 @@ final class PersonNameWidget extends WidgetBase {
       '#default_value' => $items[$delta]->given_name ?? NULL,
     ];
 
+    $element['nobiliary_particle'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Nobiliary particle'),
+      '#default_value' => $items[$delta]->nobiliary_particle ?? NULL,
+    ];
+
     $element['family_name'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Family name'),
@@ -106,6 +112,9 @@ final class PersonNameWidget extends WidgetBase {
       }
       if ($value['given_name'] === '') {
         $values[$delta]['given_name'] = NULL;
+      }
+      if ($value['nobiliary_particle'] === '') {
+        $values[$delta]['nobiliary_particle'] = NULL;
       }
       if ($value['family_name'] === '') {
         $values[$delta]['family_name'] = NULL;

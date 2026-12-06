@@ -1,0 +1,4 @@
+digitalia_field_biography:
+  css:
+    component:
+      css/digitalia-field-biography-widget.css: {}

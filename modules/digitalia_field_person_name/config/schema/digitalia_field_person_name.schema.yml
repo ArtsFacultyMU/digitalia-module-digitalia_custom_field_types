@@ -10,6 +10,9 @@ field.value.digitalia_field_person_name:
     given_name:
       type: string
       label: Given name
+    nobiliary_particle:
+      type: string
+      label: Nobiliary particle
     family_name:
       type: string
       label: Family name

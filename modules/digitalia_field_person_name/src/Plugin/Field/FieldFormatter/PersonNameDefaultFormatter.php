@@ -55,74 +55,70 @@ final class PersonNameDefaultFormatter extends FormatterBase {
     $element = [];
 
     foreach ($items as $delta => $item) {
+      $parts = [];
 
       if ($item->category) {
         $allowed_values = PersonNameItem::allowedCategoryValues();
-        $element[$delta]['category'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Category'),
-          '#markup' => $allowed_values[$item->category],
-        ];
+        $parts['category'] = $allowed_values[$item->category];
       }
 
       if ($item->given_name) {
-        $element[$delta]['given_name'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Given name'),
-          '#markup' => $item->given_name,
-        ];
+        $parts['given_name'] = $item->given_name;
+      }
+
+      if ($item->nobiliary_particle) {
+        $parts['nobiliary_particle'] = $item->nobiliary_particle;
       }
 
       if ($item->family_name) {
-        $element[$delta]['family_name'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Family name'),
-          '#markup' => $item->family_name,
-        ];
+        $parts['family_name'] = $item->family_name;
       }
 
       if ($item->specification) {
-        $element[$delta]['specification'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Specification'),
-          '#markup' => $item->specification,
-        ];
+        $parts['specification'] = $item->specification;
       }
 
       if ($item->characteristics) {
         $allowed_values = PersonNameItem::allowedCharacteristicsValues();
-        $element[$delta]['characteristics'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Characteristics'),
-          '#markup' => $allowed_values[$item->characteristics],
-        ];
+        $parts['characteristics'] = $allowed_values[$item->characteristics];
       }
 
       if ($item->type) {
         $allowed_values = PersonNameItem::allowedTypeValues();
-        $element[$delta]['type'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Type'),
-          '#markup' => $allowed_values[$item->type],
-        ];
+        $parts['type'] = $allowed_values[$item->type];
       }
 
       if ($item->source) {
-        $element[$delta]['source'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Source'),
-          '#markup' => $item->source,
-        ];
+        $parts['source'] = $item->source;
       }
 
       if ($item->note) {
-        $element[$delta]['note'] = [
-          '#type' => 'item',
-          '#title' => $this->t('Note'),
-          '#markup' => $item->note,
-        ];
+        $parts['note'] = $item->note;
       }
 
+      if (!$parts) {
+        continue;
+      }
+
+      $element[$delta] = [
+        '#type' => 'container',
+        '#attributes' => [
+          'class' => [
+            'container-inline',
+            'digitalia-field-person-name-formatter',
+          ],
+        ],
+      ];
+
+      $is_first = TRUE;
+      foreach ($parts as $key => $value) {
+        $element[$delta][$key] = [
+          '#markup' => $value,
+          '#prefix' => ($is_first ? '' : '<span class="delimiter">, </span>') . '<span class="' . $key . '">',
+          '#suffix' => '</span>',
+        ];
+        $is_first = FALSE;
+      }
     }
 
     return $element;

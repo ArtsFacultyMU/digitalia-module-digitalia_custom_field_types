@@ -1,5 +1,5 @@
-name: 'Digitalia field Studies'
+name: 'Digitalia field studies'
 type: module
-description: 'Stores custom field type Studies'
-package: 'digitalia_custom_field_types'
+description: '@todo Add description.'
+package: '@todo Add package'
 core_version_requirement: ^10

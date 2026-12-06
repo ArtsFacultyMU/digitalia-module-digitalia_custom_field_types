@@ -1,0 +1,18 @@
+
+# Default value.
+field.value.digitalia_field_studies:
+  type: mapping
+  label: Default value
+  mapping:
+    institution:
+      type: string
+      label: Institution
+    timespan:
+      type: string
+      label: Timespan
+    specialization:
+      type: string
+      label: Specialization
+    academic_degree:
+      type: string
+      label: Academic degree

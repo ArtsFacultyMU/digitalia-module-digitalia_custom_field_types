@@ -1,0 +1,15 @@
+
+# Default value.
+field.value.digitalia_field_biography:
+  type: mapping
+  label: Default value
+  mapping:
+    type:
+      type: string
+      label: Type
+    text:
+      type: text
+      label: Text
+    language:
+      type: string
+      label: Language

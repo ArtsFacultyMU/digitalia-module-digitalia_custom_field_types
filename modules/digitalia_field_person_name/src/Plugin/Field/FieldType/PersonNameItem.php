@@ -27,7 +27,7 @@ final class PersonNameItem extends FieldItemBase {
    * {@inheritdoc}
    */
   public function isEmpty(): bool {
-    return $this->category === NULL && $this->given_name === NULL && $this->family_name === NULL && $this->specification === NULL && $this->characteristics === NULL && $this->type === NULL && $this->source === NULL && $this->note === NULL;
+    return $this->category === NULL && $this->given_name === NULL && $this->nobiliary_particle === NULL && $this->family_name === NULL && $this->specification === NULL && $this->characteristics === NULL && $this->type === NULL && $this->source === NULL && $this->note === NULL;
   }
 
   /**
@@ -39,6 +39,8 @@ final class PersonNameItem extends FieldItemBase {
       ->setLabel(t('Category'));
     $properties['given_name'] = DataDefinition::create('string')
       ->setLabel(t('Given name'));
+    $properties['nobiliary_particle'] = DataDefinition::create('string')
+      ->setLabel(t('Nobiliary particle'));
     $properties['family_name'] = DataDefinition::create('string')
       ->setLabel(t('Family name'));
     $properties['specification'] = DataDefinition::create('string')
@@ -87,6 +89,10 @@ final class PersonNameItem extends FieldItemBase {
         'type' => 'varchar',
         'length' => 255,
       ],
+      'nobiliary_particle' => [
+        'type' => 'varchar',
+        'length' => 255,
+      ],
       'family_name' => [
         'type' => 'varchar',
         'length' => 255,
@@ -132,6 +138,8 @@ final class PersonNameItem extends FieldItemBase {
 
     $values['given_name'] = $random->word(mt_rand(1, 255));
 
+    $values['nobiliary_particle'] = $random->word(mt_rand(1, 255));
+
     $values['family_name'] = $random->word(mt_rand(1, 255));
 
     $values['specification'] = $random->word(mt_rand(1, 255));
@@ -153,8 +161,8 @@ final class PersonNameItem extends FieldItemBase {
   public static function allowedCategoryValues(): array {
     // @todo Update allowed values.
     return [
-      'preferred' => t('preferované jméno'),
-      'variant' => t('variantní jméno'),
+      'preferované jméno' => t('preferované jméno'),
+      'nepreferované jméno' => t('nepreferované jméno'),
     ];
   }
 
@@ -164,9 +172,9 @@ final class PersonNameItem extends FieldItemBase {
   public static function allowedCharacteristicsValues(): array {
     // @todo Update allowed values.
     return [
-      'novodobe' => t('novodobé jméno'),
-      'prijmi' => t('příjmí'),
-      'pridomek' => t('přídomek'),
+      'novodobé jméno' => t('novodobé jméno'),
+      'příjmí' => t('příjmí'),
+      'přídomek' => t('přídomek'),
     ];
   }
 
@@ -176,12 +184,12 @@ final class PersonNameItem extends FieldItemBase {
   public static function allowedTypeValues(): array {
     // @todo Update allowed values.
     return [
-      'vlastni_rodne' => t('vlastní/rodné jméno'),
-      'umelecke' => t('umělecké jméno (pseudonym)'),
-      'prijate' => t('přijaté jméno'),
-      'vyvdane' => t('vyvdané jméno'),
-      'radove' => t('řádové jméno'),
-      'alternativni' => t('alternativní jméno'),
+      '1/ vlastní/rodné jméno' => t('1/ vlastní/rodné jméno'),
+      '2/ umělecké jméno (pseudonym)' => t('2/ umělecké jméno (pseudonym)'),
+      '3/ přijaté jméno' => t('3/ přijaté jméno'),
+      '4/ vyvdané jméno' => t('4/ vyvdané jméno'),
+      '5/ řádové jméno' => t('5/ řádové jméno'),
+      '6/ alternativní jméno' => t('6/ alternativní jméno'),
     ];
   }
 

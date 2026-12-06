@@ -1,0 +1,15 @@
+
+# Default value.
+field.value.digitalia_field_work_institution:
+  type: mapping
+  label: Default value
+  mapping:
+    institution:
+      type: string
+      label: Institution
+    timespan:
+      type: string
+      label: Timespan
+    position:
+      type: string
+      label: Position

@@ -73,6 +73,26 @@ final class PersonNameKeyValueFormatter extends FormatterBase {
         ];
       }
 
+      // Nobiliary particle.
+      if ($item->nobiliary_particle) {
+        $table['#rows'][] = [
+          'data' => [
+            [
+              'header' => TRUE,
+              'data' => [
+                '#markup' => $this->t('Nobiliary particle'),
+              ],
+            ],
+            [
+              'data' => [
+                '#markup' => $item->nobiliary_particle,
+              ],
+            ],
+          ],
+          'no_striping' => TRUE,
+        ];
+      }
+
       // Family name.
       if ($item->family_name) {
         $table['#rows'][] = [
