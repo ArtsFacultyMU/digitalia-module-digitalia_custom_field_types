@@ -2,4 +2,4 @@ name: 'Digitalia field Person Name'
 type: module
 description: 'Stores custom field type Person Name'
 package: 'digitalia_custom_field_types'
-core_version_requirement: ^10
+core_version_requirement: ^10 || ^11
