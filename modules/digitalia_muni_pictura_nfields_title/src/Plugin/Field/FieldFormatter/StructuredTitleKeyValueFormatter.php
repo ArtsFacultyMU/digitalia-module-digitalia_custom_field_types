@@ -6,7 +6,7 @@ namespace Drupal\digitalia_muni_pictura_nfields_title\Plugin\Field\FieldFormatte
 
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Field\FormatterBase;
-use Drupal\digitalia_muni_pictura_nfields_title§\Plugin\Field\FieldType\StructuredTitleItem;
+use Drupal\digitalia_muni_pictura_nfields_title\Plugin\Field\FieldType\StructuredTitleItem;
 
 /**
  * Plugin implementation of the 'digitalia_muni_pictura_nfields_title_key_value' formatter.

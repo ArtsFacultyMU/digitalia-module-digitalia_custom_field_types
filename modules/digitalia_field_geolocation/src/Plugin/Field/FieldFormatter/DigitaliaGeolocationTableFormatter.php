@@ -50,7 +50,7 @@ final class DigitaliaGeolocationTableFormatter extends FormatterBase {
       $row[]['#markup'] = $delta + 1;
 
       if ($item->type) {
-        $allowed_values = DigitaliaGeolocationItem::allowedTypeValues();
+        $allowed_values = DigitaliaGeolocationItem::allAllowedTypeValues();
         $row[]['#markup'] = $allowed_values[$item->type];
       }
       else {

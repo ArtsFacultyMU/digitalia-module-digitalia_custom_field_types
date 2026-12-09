@@ -33,7 +33,7 @@ final class DigitaliaGeolocationKeyValueFormatter extends FormatterBase {
 
       // Type.
       if ($item->type) {
-        $allowed_values = DigitaliaGeolocationItem::allowedTypeValues();
+        $allowed_values = DigitaliaGeolocationItem::allAllowedTypeValues();
 
         $table['#rows'][] = [
           'data' => [
