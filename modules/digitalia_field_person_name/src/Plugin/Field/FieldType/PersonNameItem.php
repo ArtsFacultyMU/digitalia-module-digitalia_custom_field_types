@@ -161,8 +161,8 @@ final class PersonNameItem extends FieldItemBase {
   public static function allowedCategoryValues(): array {
     // @todo Update allowed values.
     return [
-      'preferované jméno' => t('preferované jméno'),
-      'nepreferované jméno' => t('nepreferované jméno'),
+      'preferred name' => t('preferred name'),
+      'non-preferred name' => t('non-preferred name'),
     ];
   }
 
@@ -172,9 +172,9 @@ final class PersonNameItem extends FieldItemBase {
   public static function allowedCharacteristicsValues(): array {
     // @todo Update allowed values.
     return [
-      'novodobé jméno' => t('novodobé jméno'),
-      'příjmí' => t('příjmí'),
-      'přídomek' => t('přídomek'),
+      'modern name' => t('modern name'),
+      'byname' => t('byname'),
+      'noble predicate' => t('noble predicate'),
     ];
   }
 
@@ -184,12 +184,11 @@ final class PersonNameItem extends FieldItemBase {
   public static function allowedTypeValues(): array {
     // @todo Update allowed values.
     return [
-      '1/ vlastní/rodné jméno' => t('1/ vlastní/rodné jméno'),
-      '2/ umělecké jméno (pseudonym)' => t('2/ umělecké jméno (pseudonym)'),
-      '3/ přijaté jméno' => t('3/ přijaté jméno'),
-      '4/ vyvdané jméno' => t('4/ vyvdané jméno'),
-      '5/ řádové jméno' => t('5/ řádové jméno'),
-      '6/ alternativní jméno' => t('6/ alternativní jméno'),
+      '1/ real name' => t('1/ real name'),
+      '2/ stage name (pseudonym)' => t('2/ stage name (pseudonym)'),
+      '3/ married/adopted name' => t('3/ married/adopted name'),
+      '4/ religious name' => t('4/ religious name'),
+      '5/ variant name' => t('5/ variant name'),
     ];
   }
 

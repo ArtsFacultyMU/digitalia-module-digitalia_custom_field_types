@@ -117,9 +117,39 @@ final class StudiesItem extends FieldItemBase {
   public static function allowedAcademicDegreeValues(): array {
     // @todo Update allowed values.
     return [
-      'alpha' => t('Alpha'),
-      'beta' => t('Beta'),
-      'gamma' => t('Gamma'),
+      'Bachelor' => t('Bachelor'),
+      'CSc.' => t('CSc.'),
+      'Honorary Doctor' => t('Honorary Doctor'),
+      'doc.' => t('doc.'),
+      'Docteur ès lettres (PhDr.)' => t('Docteur ès lettres (PhDr.)'),
+      'Doctor' => t('Doctor'),
+      'Doctor of Laws' => t('Doctor of Laws'),
+      'Dr.' => t('Dr.'),
+      'DrSc.' => t('DrSc.'),
+      'Ing.' => t('Ing.'),
+      'JUDr.' => t('JUDr.'),
+      'Licentiate' => t('Licentiate'),
+      'MA' => t('MA'),
+      'Magister Aggregatus' => t('Magister Aggregatus'),
+      'Magister' => t('Magister'),
+      'Magister in Artibus' => t('Magister in Artibus'),
+      'Mgr.' => t('Mgr.'),
+      'Extraordinary Professor' => t('Extraordinary Professor'),
+      'Master' => t('Master'),
+      'MUDr.' => t('MUDr.'),
+      'novice' => t('novice'),
+      'Ph.D.' => t('Ph.D.'),
+      'PhDr.' => t('PhDr.'),
+      'Phil. Dr.' => t('Phil. Dr.'),
+      'Prof.' => t('Prof.'),
+      'RNDr.' => t('RNDr.'),
+      'RSDr.' => t('RSDr.'),
+      'RTDr.' => t('RTDr.'),
+      'private associate professor' => t('private associate professor'),
+      'Th.D.' => t('Th.D.'),
+      'ThDr.' => t('ThDr.'),
+      'Theol. Dr.' => t('Theol. Dr.'),
+      'research fellow' => t('research fellow')
     ];
   }
 

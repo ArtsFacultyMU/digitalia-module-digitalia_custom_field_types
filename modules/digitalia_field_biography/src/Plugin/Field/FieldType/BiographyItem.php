@@ -111,11 +111,11 @@ final class BiographyItem extends FieldItemBase {
   public static function allowedTypeValues(): array {
     // @todo Update allowed values.
     return [
-      'education' => t('Education'),
-      'career' => t('Career'),
-      'professional activity' => t('Professional Activity'),
-      '(political) persecution' => t('(Political) Persecution'),
-      'exile' => t('Exile'),
+      'education' => t('education'),
+      'career' => t('career'),
+      'professional activities' => t('professional activities'),
+      '(political) persecution' => t('(political) persecution'),
+      'exile' => t('exile'),
     ];
   }
 
@@ -126,7 +126,7 @@ final class BiographyItem extends FieldItemBase {
     // @todo Update allowed values.
     return [
       'sk' => t('Slovak'),
-      'cs' => t('Czech'),
+      'cz' => t('Czech'),
     ];
   }
 

@@ -117,7 +117,7 @@ final class LinksItem extends FieldItemBase {
   public static function allowedLinkTypeValues(): array {
     // @todo Update allowed values.
     return [
-      'biograficky_zdroj' => t('biografický zdroj'),
+      'biographical source' => t('biographical source'),
     ];
   }
 
